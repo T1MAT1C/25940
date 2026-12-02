@@ -10,7 +10,13 @@ server32: server32.c
 client32: client32.c
 	$(CC) $(CFLAGS) client32.c -o client32 $(LIBS)
 
+demo: all
+	sh demo32.sh
+
+bench: all
+	sh demo32.sh bench
+
 clean:
 	rm -f server32 client32
 
-.PHONY: all clean
+.PHONY: all demo bench clean
