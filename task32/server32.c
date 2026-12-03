@@ -1,4 +1,3 @@
-
 #define __EXTENSIONS__
 
 #include <stdio.h>
@@ -67,12 +66,17 @@ int arm(int fd) {
         fcntl(fd, F_SETFL, flags | O_NONBLOCK) == -1)
         return -1;
 
-    int owner = fcntl(fd, F_SETOWN, getpid());
-    int a = ioctl(fd, FIOASYNC, &on);
-    int b = ioctl(fd, I_SETSIG,
-                  S_INPUT | S_MSG | S_HANGUP | S_ERROR);
+    if (fcntl(fd, F_SETOWN, getpid()) == -1)
+    return -1;
 
-    return ((owner == 0 && a == 0) || b == 0) ? 0 : -1;
+    if (ioctl(fd, FIOASYNC, &on) == -1)
+        return -1;
+
+    if (ioctl(fd, I_SETSIG,
+            S_INPUT | S_MSG | S_HANGUP | S_ERROR) == -1)
+        return -1;
+
+    return 0;
 }
 
 // Обрабатываем полученный текст
